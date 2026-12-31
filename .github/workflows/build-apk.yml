@@ -41,9 +41,6 @@ jobs:
           rm -rf project && mkdir project
           unzip -q "${ZIP}" -d project
 
-      - name: Pastikan SDK 34 ada
-        run: yes | sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
-
       - name: Build APK
         working-directory: project
         run: gradle assembleDebug --no-daemon
